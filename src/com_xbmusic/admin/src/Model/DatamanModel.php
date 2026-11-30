@@ -147,6 +147,16 @@ class DatamanModel extends AdminModel {
             $logmsg .= $loghead.XBWARN.$errmsg.XBENDLOG;
             XbmusicHelper::writelog($logfile, $logmsg);
             return false;
+        } if (count($files)>50) {
+            //we're going to take the first 50 files and save the remainer in user state to be done after this lot is saved
+            $partiallist = true;
+            $filestodo = $files;
+            $files = array_splice($filestodo, 0, 50);
+            $app->setUserState('com_xbmusic.dataman.files',$filestodo);
+        } else {
+            $partiallist = false;
+            $app->setUserState('com_xbmusic.dataman.files',null);
+            
         }
         // ok we're going to iterate through the files
         // $logmsg .= $file."\n";

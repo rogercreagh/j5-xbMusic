@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <updates>
-ccba8941bfb736b78bb9762ebfdcd3cde4a22903d6ef7d0d4ddbc7347eac4817
 	<update>
 		<name>xbMusic</name>
 		<description>Database of songs, artists,tracks,albums</description>
@@ -15,7 +14,7 @@ ccba8941bfb736b78bb9762ebfdcd3cde4a22903d6ef7d0d4ddbc7347eac4817
         <tags>
           <tag>beta</tag>
         </tags>
-        <sha256>ccba8941bfb736b78bb9762ebfdcd3cde4a22903d6ef7d0d4ddbc7347eac4817</sha256>
+        <sha256>d09778ac00fe3f4298b77ffb73202a6f414c1a5b66735d9bd2c2055ac6e27165</sha256>
     	<changelogurl>https://raw.githubusercontent.com/rogercreagh/j5-xbMusic/main/changelog_xbmusic.xml</changelogurl>
 		<maintainer>Roger C-O</maintainer>
 		<maintainerurl>https://crosborne.uk/xbmusic</maintainerurl>
