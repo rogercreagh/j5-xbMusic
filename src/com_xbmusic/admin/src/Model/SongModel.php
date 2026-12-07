@@ -242,7 +242,7 @@ class SongModel extends AdminModel {
                 $data['alias'] = $alias;
             } else {
                 if ($data['alias'] == $origTable->alias) {
-                    $data['alias'] = '';
+                    $data['alias'] = XbcommonHelper::makeUniqueAlias($text, $table);
                 }
             }
             //need to copy links
@@ -252,6 +252,7 @@ class SongModel extends AdminModel {
             $data['status'] = 0;
         }
         
+
        
         //alias is the title so we'll set and check it every time
         $newalias = OutputFilter::stringURLSafe($data['title']);

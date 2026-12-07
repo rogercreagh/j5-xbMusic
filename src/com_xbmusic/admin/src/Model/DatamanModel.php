@@ -54,6 +54,41 @@ class DatamanModel extends AdminModel {
     
 /************ IMPORT MUSIC FUNCTIONS ************/
     
+    public function parseFilesCsv($csvfile, $stationid = 0){
+        $basemusicfolder = ''; //JPATH_ROOT.'/xbmusic/'; //XbmusicHelper::$musicBase;
+        if ($stationid > 0) {
+            $basemusicfolder .= XbcommonHelper::getItemValue('#__xbmusic_azstations', 'mediapath', $stationid);           
+        }
+        $res = array('idadded'=>0,'idupdated'=>0, 'filesmissing'=>0, 
+            'rows'=>0, 'filesfound'=>0, 'trksfound'=>0, 'errors'=>0);
+        $missingfiles = '';
+        $missingtracks = '';
+        $errorlist='';
+        $app = Factory::getApplication();
+        $jip = $app->getInput();
+        $post   = $jip->get('jform', 'array()', 'ARRAY');
+        if ($filename != '') {
+            $file = $filename;
+        } else {
+            $file = trim($post['csvfile']);
+        }
+        $stid = (int) $post['azstation'];
+        if ($stid == 0) {
+            $app->enqueueMessage('Please select station before importing','Warning');
+            return $res;
+        }
+        
+        $updateazids = (int) $post['updateazids'];
+        $csvpathname = JPATH_ROOT.'/xbmusic-data/'.$file;
+        $mediapath = JPATH_ROOT.'/xbmusic/';
+        if ($stid > 0) {
+            $station = XbcommonHelper::getItem('#__xbmusic_azstations', $stid);
+            $mediapath .= $station->mediapath;
+        }
+        $logstr = "[IMPORT AZTRKIDS] Azuracst unique_ids to tracks.az_tid and song_id to tracks.az_sid"."\n";
+        
+    }
+    
     /**
      * @name parseFilesMp3()
      * @desc takes either a folder path or a single filename or an array of filenames and parses the files ID3 data
@@ -158,6 +193,8 @@ class DatamanModel extends AdminModel {
             $app->setUserState('com_xbmusic.dataman.files',null);
             
         }
+        
+        
         // ok we're going to iterate through the files
         // $logmsg .= $file."\n";
         if ($msglevel>3) $app->enqueueMessage('parsing '.count($files));
